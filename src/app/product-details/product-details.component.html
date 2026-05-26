@@ -1,0 +1,76 @@
+@if (product()) {
+  <div class="details-container">
+    <a routerLink="/products" class="back-link">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back to Products
+    </a>
+    
+    <div class="product-layout">
+      <!-- Left side: Image -->
+      <div class="image-section">
+        <div class="image-wrapper">
+          <img [src]="product()?.image" [alt]="product()?.name" class="product-image">
+        </div>
+      </div>
+      
+      <!-- Right side: Details -->
+      <div class="info-section">
+        <h1 class="product-title">{{ product()?.name }}</h1>
+        <p class="product-price">${{ product()?.price }}</p>
+        
+        <div class="divider"></div>
+        
+        <p class="product-description">
+          {{ product()?.description || 'Experience premium quality and unmatched comfort with this exclusive edition.' }}
+        </p>
+        
+        <div class="size-selector">
+          <h3>Select Size</h3>
+          <div class="size-grid">
+            @for (size of sizes; track size) {
+              <button 
+                class="size-btn" 
+                [class.selected]="selectedSize() === size"
+                (click)="selectSize(size)">
+                {{ size }}
+              </button>
+            }
+          </div>
+          @if (!selectedSize() && addingToCart() === false) {
+            <p class="size-warning">* Please select a size</p>
+          }
+        </div>
+        
+        <button 
+          class="add-to-cart-btn" 
+          [class.added]="addingToCart()"
+          [disabled]="!selectedSize() && !addingToCart()"
+          (click)="addToCart()">
+          @if (addingToCart()) {
+            ADDED TO CART ✓
+          } @else {
+            ADD TO CART
+          }
+        </button>
+        
+        <div class="shipping-info">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          Free standard shipping and returns
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="not-found">
+    <h2>Product not found</h2>
+    <a routerLink="/products" class="btn">Back to Products</a>
+  </div>
+}

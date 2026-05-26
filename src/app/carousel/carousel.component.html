@@ -1,0 +1,13 @@
+<div class="carousel-block">
+  <div class="carousel-image-wrapper">
+    <img [src]="slides[currentIndex()].image" [alt]="slides[currentIndex()].name">
+  </div>
+  <div class="carousel-text">
+    <h3>{{ slides[currentIndex()].name }}</h3>
+    <p>{{ slides[currentIndex()].tagline }}</p>
+  </div>
+  <div class="carousel-controls">
+    <button (click)="prev()">Previous</button>
+    <button (click)="next()">Next</button>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="contact-container">
+  <div class="contact-info">
+    <h2>GET IN TOUCH</h2>
+    <p class="subtitle">Questions about our drops? Need support? We're here.</p>
+    
+    <div class="info-block">
+      <h3>HEADQUARTERS</h3>
+      <p>100 Innovation Drive<br>Portland, OR 97204</p>
+    </div>
+    
+    <div class="info-block">
+      <h3>CONTACT</h3>
+      <p>support&#64;strake.com<br>1-800-STR-AKE</p>
+    </div>
+  </div>
+
+  <div class="contact-form-wrapper">
+    @if (isSuccess()) {
+      <div class="success-alert">
+        <h3>MESSAGE SENT</h3>
+        <p>We'll get back to you within 24 hours.</p>
+      </div>
+    } @else {
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" formControlName="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" formControlName="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" formControlName="subject" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" formControlName="message" rows="5" required></textarea>
+        </div>
+
+        <button type="submit" [disabled]="isSubmitting() || contactForm.invalid">
+          @if (isSubmitting()) {
+            Sending...
+          } @else {
+            SEND MESSAGE
+          }
+        </button>
+      </form>
+    }
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<div class="products-container">
+  <h1 class="page-title">ALL FOOTWEAR</h1>
+  
+  <div class="products-grid">
+    @for (product of products; track product.id) {
+      <app-cards [linkUrl]="['/products', product.id]" [imageSrc]="product.image" [imageAlt]="product.name">
+        <h3>{{ product.name }}</h3>
+        <p class="price">${{ product.price }}</p>
+        <button (click)="addToCart($event, product.id)" class="cart-btn">
+          @if (addingToCart() === product.id) {
+            ADDED TO CART
+          } @else {
+            ADD TO CART
+          }
+        </button>
+      </app-cards>
+    }
+  </div>
+</div>

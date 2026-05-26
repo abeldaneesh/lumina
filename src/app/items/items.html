@@ -1,0 +1,25 @@
+<div class="items-container">
+  <h1 class="page-title">SHOP ITEMS</h1>
+  
+  <div class="items-grid">
+    @for (item of data; track item.id) {
+      <app-cards 
+        [linkUrl]="['/items', item.id]" 
+        [imageSrc]="item.image" 
+        [imageAlt]="item.title"
+        imageFit="contain"
+        [imagePadding]="true"
+        [highlightDetails]="true">
+        <span class="category">{{ item.category }}</span>
+        <h3>{{ item.title }}</h3>
+        <p class="price">${{ item.price }}</p>
+        <div class="rating">
+          ⭐ {{ item.rating?.rate }} ({{ item.rating?.count }} reviews)
+        </div>
+        <button (click)="$event.stopPropagation(); $event.preventDefault();" class="cart-btn">ADD TO CART</button>
+      </app-cards>
+    } @empty {
+      <div class="loading">Loading items ...</div>
+    }
+  </div>
+</div>

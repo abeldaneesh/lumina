@@ -1,0 +1,10 @@
+<a [routerLink]="linkUrl ? linkUrl : null" class="card" [class.no-link]="!linkUrl">
+  @if (imageSrc) {
+    <div class="image-wrapper" [class.has-padding]="imagePadding">
+      <img [src]="imageSrc" [alt]="imageAlt" [style.object-fit]="imageFit">
+    </div>
+  }
+  <div class="card-details" [class.highlight]="highlightDetails">
+    <ng-content></ng-content>
+  </div>
+</a>

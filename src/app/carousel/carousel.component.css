@@ -1,0 +1,39 @@
+.carousel-block {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.carousel-image-wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  height: 400px;
+  margin-bottom: 20px;
+}
+
+.carousel-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-text h3 {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.carousel-text p {
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}

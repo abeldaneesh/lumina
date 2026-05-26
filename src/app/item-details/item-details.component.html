@@ -1,0 +1,69 @@
+@if (loading()) {
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading details...</p>
+  </div>
+} @else if (item()) {
+  <div class="details-container">
+    <a routerLink="/items" class="back-link">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back to Items
+    </a>
+    
+    <div class="product-layout">
+      <!-- Left side: Image -->
+      <div class="image-section">
+        <div class="image-wrapper">
+          <img [src]="item()?.image" [alt]="item()?.title" class="product-image">
+        </div>
+      </div>
+      
+      <!-- Right side: Details -->
+      <div class="info-section">
+        <span class="category">{{ item()?.category }}</span>
+        <h1 class="product-title">{{ item()?.title }}</h1>
+        <p class="product-price">${{ item()?.price }}</p>
+        
+        <div class="rating">
+          ⭐ {{ item()?.rating?.rate }} ({{ item()?.rating?.count }} reviews)
+        </div>
+        
+        <div class="divider"></div>
+        
+        <p class="product-description">
+          {{ item()?.description }}
+        </p>
+        
+        <button 
+          class="add-to-cart-btn" 
+          [class.added]="addingToCart()"
+          [disabled]="addingToCart()"
+          (click)="addToCart()">
+          @if (addingToCart()) {
+            ADDED TO CART ✓
+          } @else {
+            ADD TO CART
+          }
+        </button>
+        
+        <div class="shipping-info">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          Free standard shipping and returns
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="not-found">
+    <h2>Item not found</h2>
+    <a routerLink="/items" class="btn">Back to Items</a>
+  </div>
+}
