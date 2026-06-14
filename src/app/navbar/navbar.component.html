@@ -1,11 +1,11 @@
-<header class="navbar">
+<header class="navbar" [class.scrolled]="isScrolled()">
   <div class="nav-container">
-    <h2 class="logo">NΔKE</h2>
+    <h2 class="logo" routerLink="/">LUMINA</h2>
     <nav class="nav-links">
-      <a routerLink="/">Home</a>
-      <a routerLink="/items">Products</a>
-      <a routerLink="/about">About</a>
-      <a routerLink="/contact">Contact</a>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
     </nav>
   </div>
 </header>

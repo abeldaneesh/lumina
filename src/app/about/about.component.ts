@@ -8,7 +8,7 @@ import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AboutComponent {
-  modelsCount = signal(200);
-  countriesCount = signal(50);
-  yearsCount = signal(1994);
+  productsCount = signal(100);
+  categoriesCount = signal(20);
+  sinceYear = signal(2020);
 }

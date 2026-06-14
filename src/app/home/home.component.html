@@ -1,8 +1,10 @@
 <div class="home-container">
   <section class="hero-section">
-    <h1>MOVE BEYOND LIMITS</h1>
-    <p>The next evolution in premium footwear.</p>
-    <button>SHOP NEW ARRIVALS</button>
+    <div class="hero-glow"></div>
+    <span class="hero-badge">THE NEW BENCHMARK</span>
+    <h1>ELEVATE YOUR EVERYDAY</h1>
+    <p>Curated premium essentials from electronics to style, designed for the modern lifestyle.</p>
+    <button routerLink="/products">DISCOVER THE COLLECTION</button>
   </section>
 
   <hr>
@@ -14,19 +16,43 @@
   <hr>
 
   <section class="featured-section">
-    <h2>FEATURED DROP</h2>
+    <div class="section-header">
+      <h2>FEATURED DROPS</h2>
+      <p>Handpicked essentials from our latest releases</p>
+    </div>
+    
     <div class="featured-grid">
-      <app-cards imageSrc="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800" imageAlt="AERO 1">
-        <h3>STRΔKE AERO 1</h3>
-        <p>Running / $180</p>
+      <app-cards 
+        [linkUrl]="['/products', 1]"
+        imageSrc="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800" 
+        imageAlt="Smart Watch"
+        imageFit="contain"
+        [imagePadding]="true">
+        <span class="featured-category">Electronics</span>
+        <h3>LUMINA CHRONO X</h3>
+        <p class="featured-price">$199.00</p>
       </app-cards>
-      <app-cards imageSrc="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?q=80&w=800" imageAlt="BOOST">
-        <h3>STRΔKE BOOST</h3>
-        <p>Training / $160</p>
+      
+      <app-cards 
+        [linkUrl]="['/products', 6]"
+        imageSrc="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800" 
+        imageAlt="Perfume Bottle"
+        imageFit="contain"
+        [imagePadding]="true">
+        <span class="featured-category">Fragrances</span>
+        <h3>LUMINA NOIR</h3>
+        <p class="featured-price">$85.00</p>
       </app-cards>
-      <app-cards imageSrc="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=800" imageAlt="PHANTOM">
-        <h3>STRΔKE PHANTOM</h3>
-        <p>Lifestyle / $150</p>
+      
+      <app-cards 
+        [linkUrl]="['/products', 3]"
+        imageSrc="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=800" 
+        imageAlt="Headphones"
+        imageFit="contain"
+        [imagePadding]="true">
+        <span class="featured-category">Electronics</span>
+        <h3>LUMINA SOUNDWAVE</h3>
+        <p class="featured-price">$299.00</p>
       </app-cards>
     </div>
   </section>

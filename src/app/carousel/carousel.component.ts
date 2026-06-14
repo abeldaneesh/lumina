@@ -17,10 +17,10 @@ interface Slide {
 })
 export class CarouselComponent implements OnInit, OnDestroy {
   slides: Slide[] = [
-    { id: 0, name: 'STRΔKE IGNITE', tagline: 'Ignite your potential', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200' },
-    { id: 1, name: 'STRΔKE ZERO', tagline: 'Weightless performance', image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1200' },
-    { id: 2, name: 'STRΔKE NEON', tagline: 'Stand out from the crowd', image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?q=80&w=1200' },
-    { id: 3, name: 'STRΔKE EARTH', tagline: 'Grounded in reality', image: 'https://images.unsplash.com/photo-1605348532760-6753d2c43329?q=80&w=1200' }
+    { id: 0, name: 'LUMINA TECH', tagline: 'Next-gen electronics & gear', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200' },
+    { id: 1, name: 'LUMINA COUTURE', tagline: 'Modern fashion & essentials', image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200' },
+    { id: 2, name: 'LUMINA ESSENCE', tagline: 'Curated fragrances & beauty', image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200' },
+    { id: 3, name: 'LUMINA LIVING', tagline: 'Elegant home & decor', image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=1200' }
   ];
 
   currentIndex = signal(0);

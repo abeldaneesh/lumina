@@ -16,6 +16,7 @@ export class ItemDetailsComponent implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
   item = signal<any>(null);
+  selectedImage = signal<string>('');
   loading = signal<boolean>(true);
   addingToCart = signal<boolean>(false);
 
@@ -25,6 +26,11 @@ export class ItemDetailsComponent implements OnInit {
       this.api.getFakeProductById(id).subscribe({
         next: (res) => {
           this.item.set(res);
+          if (res && res.images && res.images.length > 0) {
+            this.selectedImage.set(res.images[0]);
+          } else if (res) {
+            this.selectedImage.set(res.thumbnail);
+          }
           this.loading.set(false);
           this.cdr.detectChanges();
         },
@@ -36,6 +42,10 @@ export class ItemDetailsComponent implements OnInit {
     } else {
       this.loading.set(false);
     }
+  }
+
+  selectImage(img: string) {
+    this.selectedImage.set(img);
   }
 
   addToCart() {

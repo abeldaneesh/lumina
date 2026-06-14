@@ -5,30 +5,66 @@
   </div>
 } @else if (item()) {
   <div class="details-container">
-    <a routerLink="/items" class="back-link">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <a routerLink="/products" class="back-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 19 5 12 12 5"></polyline>
       </svg>
-      Back to Items
+      Back to Products
     </a>
     
     <div class="product-layout">
-      <!-- Left side: Image -->
+      <!-- Left side: Image Gallery -->
       <div class="image-section">
-        <div class="image-wrapper">
-          <img [src]="item()?.image" [alt]="item()?.title" class="product-image">
+        <div class="main-image-wrapper">
+          <img [src]="selectedImage()" [alt]="item()?.title" class="product-image">
+          @if (item()?.discountPercentage) {
+            <span class="discount-tag">-{{ item()?.discountPercentage | number:'1.0-0' }}% OFF</span>
+          }
         </div>
+        
+        <!-- Gallery Thumbnails -->
+        @if (item()?.images && item()?.images.length > 1) {
+          <div class="thumbnail-gallery">
+            @for (img of item()?.images; track img) {
+              <div 
+                class="thumbnail-wrapper" 
+                [class.active]="selectedImage() === img"
+                (click)="selectImage(img)">
+                <img [src]="img" [alt]="item()?.title">
+              </div>
+            }
+          </div>
+        }
       </div>
       
-      <!-- Right side: Details -->
+      <!-- Right side: Product Information -->
       <div class="info-section">
-        <span class="category">{{ item()?.category }}</span>
-        <h1 class="product-title">{{ item()?.title }}</h1>
-        <p class="product-price">${{ item()?.price }}</p>
+        <div class="info-header">
+          @if (item()?.brand) {
+            <span class="brand">{{ item()?.brand }}</span>
+          }
+          <span class="category">{{ item()?.category | titlecase }}</span>
+        </div>
         
-        <div class="rating">
-          ⭐ {{ item()?.rating?.rate }} ({{ item()?.rating?.count }} reviews)
+        <h1 class="product-title">{{ item()?.title }}</h1>
+        
+        <div class="price-rating-section">
+          <div class="price-box">
+            @if (item()?.discountPercentage) {
+              <span class="original-price">${{ (item()?.price / (1 - item()?.discountPercentage/100)) | number:'1.2-2' }}</span>
+            }
+            <span class="product-price">${{ item()?.price | number:'1.2-2' }}</span>
+          </div>
+          
+          <div class="rating-block">
+            <div class="rating-stars">
+              <span class="star">★</span> {{ item()?.rating }}
+            </div>
+            <span class="stock-badge" [class.low-stock]="item()?.stock <= 10">
+              {{ item()?.stock <= 10 ? 'Low Stock (' + item()?.stock + ' left)' : 'In Stock (' + item()?.stock + ')' }}
+            </span>
+          </div>
         </div>
         
         <div class="divider"></div>
@@ -40,10 +76,12 @@
         <button 
           class="add-to-cart-btn" 
           [class.added]="addingToCart()"
-          [disabled]="addingToCart()"
+          [disabled]="addingToCart() || item()?.stock === 0"
           (click)="addToCart()">
           @if (addingToCart()) {
             ADDED TO CART ✓
+          } @else if (item()?.stock === 0) {
+            OUT OF STOCK
           } @else {
             ADD TO CART
           }
@@ -56,14 +94,47 @@
             <circle cx="5.5" cy="18.5" r="2.5"></circle>
             <circle cx="18.5" cy="18.5" r="2.5"></circle>
           </svg>
-          Free standard shipping and returns
+          <div>
+            <strong>{{ item()?.shippingInformation || 'Free shipping available' }}</strong>
+            <p>{{ item()?.returnPolicy || '30-day return policy' }}</p>
+          </div>
+        </div>
+
+        <!-- Specifications Accordion/Panel -->
+        <div class="spec-panel">
+          <h3>SPECIFICATIONS</h3>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <span class="spec-label">SKU</span>
+              <span class="spec-value">{{ item()?.sku || 'N/A' }}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Weight</span>
+              <span class="spec-value">{{ item()?.weight ? item()?.weight + 'g' : 'N/A' }}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value">
+                @if (item()?.dimensions) {
+                  {{ item()?.dimensions.width }}W × {{ item()?.dimensions.height }}H × {{ item()?.dimensions.depth }}D cm
+                } @else {
+                  N/A
+                }
+              </span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Warranty</span>
+              <span class="spec-value">{{ item()?.warrantyInformation || 'N/A' }}</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 } @else {
   <div class="not-found">
-    <h2>Item not found</h2>
-    <a routerLink="/items" class="btn">Back to Items</a>
+    <h2>Product not found</h2>
+    <p>The product you are looking for does not exist or has been removed.</p>
+    <a routerLink="/products" class="btn">Back to Products</a>
   </div>
 }
